@@ -402,7 +402,7 @@ export function decodeTaskEvent(value: unknown, expected: ExpectedTaskRunBinding
     task_id: taskId,
     run_id: runId,
     task_sequence: number(row.task_sequence, `${path}.task_sequence`, { integer: true, min: 1 }),
-    event_kind: enumeration(row.event_kind, ["created", "claimed", "execution_started", "heartbeat", "cancel_requested", "checkpoint_saved", "recovery_required", "requeued", "succeeded", "failed", "cancelled"] as const, `${path}.event_kind`) as TaskEventKindWire,
+    event_kind: enumeration(row.event_kind === "checkpointed" ? "checkpoint_saved" : row.event_kind, ["created", "claimed", "execution_started", "heartbeat", "cancel_requested", "checkpoint_saved", "recovery_required", "requeued", "succeeded", "failed", "cancelled"] as const, `${path}.event_kind`) as TaskEventKindWire,
     status_after: taskStatus(row.status_after, `${path}.status_after`),
     lease_generation: number(row.lease_generation, `${path}.lease_generation`, { integer: true, min: 0 }),
     reason: nullable(row.reason, (item) => safeCode(item, `${path}.reason`)),
@@ -509,7 +509,7 @@ function metricRow(value: unknown, path: string): RecentMetricRowWire {
     gold_per_min: number(row.gold_per_min, `${path}.gold_per_min`, { min: 0 }),
     damage_per_min: number(row.damage_per_min, `${path}.damage_per_min`, { min: 0 }),
     vision_score: number(row.vision_score, `${path}.vision_score`, { min: 0 }),
-    deaths_before_15: number(row.deaths_before_15, `${path}.deaths_before_15`, { min: 0 }),
+    deaths_before_15: row.deaths_before_15 === null ? null : number(row.deaths_before_15, `${path}.deaths_before_15`, { min: 0 }),
   }
 }
 

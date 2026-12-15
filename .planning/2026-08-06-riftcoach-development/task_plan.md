@@ -1853,3 +1853,7 @@ source-side brief，再决定是否允许一次视频 preflight。该门完成�
 - [decision] 不再继续 opacity/同类滤镜调参；当前保持 method-review 边界。
 - [next] `material-plate-generation-gate`：补至少一组独立 Rift/右场/道路反射材质 plate 与可移除遮挡背板，先本地 proof，
   通过前不付费调用、不接 runtime、不进入 Account。
+
+2026-12-15 用户纠偏：主线为全位置赛后复盘。ADC 仅是专项样例。按 docs/general-review-direction.md 验收；本次仅更新范围，不推进阶段或宣称上线。 先核验默认请求不筛分路。
+
+2026-12-15 8E 工作台追问增量。近十局 15–25 分钟死亡核对、分路继承与公开观察只读见 docs/inquiry-check.md。个人训练回访仍需真实本人授权样本验证，下一步验证不同周期样本。保持原阶段、学习、来源审计与发布状态。

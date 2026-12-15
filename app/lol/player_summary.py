@@ -82,8 +82,14 @@ def process_match(
             client.get_match_timeline(match_id),
             detail["participant_id"],
         )
+        unknown = timeline_row["unknown_death_times"]
+        mismatch = timeline_row["death_count"] != detail["deaths"]
+        if unknown or mismatch:
+            timeline_row.update(deaths_before_10=None, deaths_before_15=None, death_buckets={})
         detail.update(
             {
+                "unknown_death_times": unknown,
+                "death_count_mismatch": mismatch,
                 "timeline_available": True,
                 "timeline_status": "available",
                 "timeline_error": None,

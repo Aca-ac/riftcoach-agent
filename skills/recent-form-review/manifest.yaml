@@ -57,7 +57,7 @@ budgets:
   max_iterations: 4
   max_tool_calls: 3
   timeout_s: 30
-  max_context_tokens: 16000
+  max_context_tokens: 32768
 quality_gate:
   required: true
   minimum_score: 85

@@ -10,6 +10,7 @@ import {
   decodeRun,
   decodeRunTimeline,
   decodeTask,
+  decodeTaskEvent,
   decodeTaskEventPage,
   decodeTrainingPlanPage,
   decodeTrainingProgressPage,
@@ -20,6 +21,12 @@ const TASK_ID = "96000000-0000-4000-8000-000000000001"
 const RUN_ID = "review_live_workbench_1"
 const NOW = "2026-08-23T11:00:00Z"
 const DIGEST = "a".repeat(64)
+
+it("accepts the persisted checkpoint event and rejects unknown codes",()=>{
+  const decode=(event_kind:string)=>decodeTaskEvent({event_schema_version:"1.0",event_cursor:3,event_identity:DIGEST,task_id:TASK_ID,run_id:RUN_ID,task_sequence:3,event_kind,status_after:"running",lease_generation:1,reason:null,occurred_at:NOW},{taskId:TASK_ID,runId:RUN_ID})
+  expect(decode("checkpointed").event_kind).toBe("checkpoint_saved")
+  expect(()=>decode("unknown")).toThrow()
+})
 
 const profilePage = () => ({
   schema_version: "1.0",

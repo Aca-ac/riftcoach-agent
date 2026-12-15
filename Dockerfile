@@ -20,6 +20,7 @@ COPY prompt_programs ./prompt_programs
 COPY data/rag_docs ./data/rag_docs
 COPY scripts/run_review_worker.py ./scripts/run_review_worker.py
 COPY scripts/run_packaging_smoke.py ./scripts/run_packaging_smoke.py
+COPY scripts/run_player_link_worker.py ./scripts/run_player_link_worker.py
 
 RUN mkdir -p /var/lib/riftcoach/runs /var/lib/riftcoach/ddragon \
     && chown -R riftcoach:riftcoach /opt/riftcoach /var/lib/riftcoach

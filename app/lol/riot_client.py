@@ -71,6 +71,14 @@ class RiotClient:
         )
         return self._get(url, timeout_s)
 
+    def get_window_ids(self, puuid: str, start: int, end: int) -> list[str]:
+        url = (f"https://{self.region}.api.riotgames.com/lol/match/v5/matches/"
+               f"by-puuid/{quote(puuid, safe='')}/ids")
+        matches = self._get(f"{url}?startTime={start}&endTime={end - 1}&count=100")
+        if not isinstance(matches, list) or any(not isinstance(item, str) for item in matches):
+            raise ValueError("Invalid match list")
+        return matches
+
     def get_match_detail(
         self,
         match_id: str,

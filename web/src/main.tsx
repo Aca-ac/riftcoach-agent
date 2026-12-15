@@ -4,6 +4,7 @@ import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
 import { App } from "./app/App"
+import { AdcReview } from "./app/AdcReview"
 import "./styles/tokens.css"
 import "./styles/global.css"
 import "./styles/workbench.css"
@@ -16,6 +17,6 @@ if (root === null) {
 
 createRoot(root).render(
   <StrictMode>
-    <App />
+    {import.meta.env.DEV && location.pathname === "/adc" ? <AdcReview /> : <App />}
   </StrictMode>,
 )

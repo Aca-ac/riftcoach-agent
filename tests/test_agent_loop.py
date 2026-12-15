@@ -170,6 +170,7 @@ def test_agent_loop_executes_tool_then_returns_final_response():
                 ChatMessage(role=MessageRole.USER, content="请回显 hello"),
             ),
             allowed_tools=("system.echo",),
+            max_tool_calls=1,
         )
     )
 
@@ -181,6 +182,7 @@ def test_agent_loop_executes_tool_then_returns_final_response():
     assert result.usage.total_tokens == 14
     assert len(provider.requests) == 2
     assert provider.requests[0].tools[0].name == "system.echo"
+    assert provider.requests[1].tools == ()
     assert provider.requests[1].messages[-1].role is MessageRole.TOOL
     assert '"echo":"hello"' in provider.requests[1].messages[-1].content
 

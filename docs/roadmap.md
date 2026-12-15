@@ -732,3 +732,5 @@ Seedance 2.5 v3 随后完成了一次 12 秒 first-frame-only 生成并由 GET-o
 burst 外近乎静止，整体 near/mid/far 呼吸不足。RQ-141 因此把下一门收紧为“先改运动合同”：基础层从首帧
 持续运动，burst 仅是中央上下贯穿、低幅、约 2–3 秒的呼吸式水晶激发；未过 source/loop/visual gate 前不再
 付费重抽、不接 runtime。生产媒体仍为 `0`。
+
+2026-12-15 用户纠偏：主线为全位置赛后复盘。ADC 仅是专项样例。按 docs/general-review-direction.md 验收；本次仅更新范围，不推进阶段或宣称上线。

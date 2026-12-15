@@ -407,6 +407,37 @@ class ReviewHarness:
 
     @staticmethod
     def _step_failure_reason(step: str, error: Exception) -> str:
+        import logging
+
+        from app.agent.draft import AgentDraftPreparationError
+
+        codes = {"timeout", "incomplete_chat_response", "request_rejected",
+                 "invalid_chat_response", "rate_limited", "provider_timeout"}
+        cause = error
+        reason = "unclassified"
+        for _ in range(5):
+            if isinstance(cause, AgentDraftPreparationError) and cause.failure:
+                failure = cause.failure
+                reason = failure.stop_reason.value
+                if failure.error_code in codes:
+                    reason += "/" + failure.error_code
+                break
+            code = getattr(cause, "code", None)
+            if isinstance(code, str) and code in codes:
+                reason = code
+                break
+            if isinstance(cause, TimeoutError):
+                reason = "timeout"
+                break
+            if type(cause) is RuntimeError:
+                suffix = str(cause).partition("failed with safe code: ")[2]
+                if suffix in codes:
+                    reason = suffix
+                    break
+            cause = cause.__cause__ or cause.__context__
+            if cause is None:
+                break
+        logging.getLogger(__name__).warning("review step=%s reason=%s", step, reason)
         return f"{step}_failed"
 
     @staticmethod

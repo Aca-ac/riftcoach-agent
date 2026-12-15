@@ -229,6 +229,7 @@ describe("deterministic wire to workbench adapters", () => {
 
     expect(adaptTraining(selfProfile, plans, progress)).toEqual({
       mode: "personal",
+      planId: "98000000-0000-4000-8000-000000000001",
       title: "Early death control",
       objective: "Reduce deaths before 15",
       metric: {

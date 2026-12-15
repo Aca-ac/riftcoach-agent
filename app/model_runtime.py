@@ -68,9 +68,9 @@ class ModelRuntimeProfile:
         if (
             isinstance(self.max_output_tokens, bool)
             or not isinstance(self.max_output_tokens, int)
-            or not 1 <= self.max_output_tokens <= 8192
+            or not 1 <= self.max_output_tokens <= 16384
         ):
-            raise ValueError("max_output_tokens must be between 1 and 8192")
+            raise ValueError("max_output_tokens must be between 1 and 16384")
         if (
             isinstance(self.temperature, bool)
             or not isinstance(self.temperature, (int, float))
@@ -100,14 +100,17 @@ class ModelRuntimeProfile:
 # Only the exact Flash pair resolves to this profile.  Product composition may
 # bind it automatically from a concrete, matching Provider; GLM-5.2 and unknown
 # models resolve to None and keep their existing Skill/Tool/SDK defaults.
+import os
+
+_REVIEW_BUDGET = os.getenv("RIFTCOACH_FLASH_REVIEW_BUDGET") == "1"
 GLM53_FLASH_RUNTIME_PROFILE = ModelRuntimeProfile(
     profile_id="glm-5.3-flash-runtime-v1",
     provider_id="zhipu",
     model="glm-5.3-flash",
-    agent_timeout_s=90.0,
-    llm_tool_timeout_s=90.0,
-    transport_timeout_s=120.0,
-    max_output_tokens=2048,
+    agent_timeout_s=240.0 if _REVIEW_BUDGET else 90.0,
+    llm_tool_timeout_s=240.0 if _REVIEW_BUDGET else 90.0,
+    transport_timeout_s=270.0 if _REVIEW_BUDGET else 120.0,
+    max_output_tokens=16384 if _REVIEW_BUDGET else 2048,
     temperature=1.0,
     top_p=0.95,
 )

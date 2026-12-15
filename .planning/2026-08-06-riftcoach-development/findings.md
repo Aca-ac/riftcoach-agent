@@ -4699,3 +4699,7 @@
   结构、无全屏雾/圆环/硬柱通过。
 - 视觉仍偏 restrained shimmer，缺少实际遮挡和材质 plate，不能把均衡 MAD 当作 MotionSites 级全局运动。下一步不是
   再加 opacity，而是 `material-plate-generation-gate`，先补独立 plate/backplate，再回到确定性合成。
+
+2026-12-15 专项入口固定 BOTTOM，曾因无下路样本扩大查询，不能验证通用流程。见 docs/general-review-direction.md。
+
+2026-12-15 8E 工作台追问增量。近十局 15–25 分钟死亡核对、分路继承与公开观察只读见 docs/inquiry-check.md。个人训练回访仍需真实本人授权样本验证，下一步验证不同周期样本。保持原阶段、学习、来源审计与发布状态。

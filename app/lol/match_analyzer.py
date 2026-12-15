@@ -68,6 +68,7 @@ def analyze_match_detail(match_detail: dict, puuid: str) -> dict:
 
     return {
         "match_id": metadata["matchId"],
+        "game_start_ms": info.get("gameStartTimestamp"),
         "game_version": info.get("gameVersion"),
         "queue_id": info.get("queueId"),
         "game_duration_seconds": duration_seconds,
@@ -137,6 +138,7 @@ def analyze_match_timeline(timeline: dict, participant_id: int) -> dict:
         raise ValueError("Timeline contains no frames.")
 
     death_times = []
+    unknown_deaths = 0
     item_purchases = []
     objective_events = []
 
@@ -187,7 +189,11 @@ def analyze_match_timeline(timeline: dict, participant_id: int) -> dict:
 
             if event_type == "CHAMPION_KILL":
                 if event.get("victimId") == participant_id:
-                    death_times.append(timestamp)
+                    instant = event.get("timestamp")
+                    if type(instant) is int and instant >= 0:
+                        death_times.append(instant)
+                    else:
+                        unknown_deaths += 1
 
             elif event_type == "ITEM_PURCHASED":
                 if event.get("participantId") == participant_id:
@@ -236,10 +242,11 @@ def analyze_match_timeline(timeline: dict, participant_id: int) -> dict:
 
     return {
         "death_times": [mmss(t) for t in death_times],
-        "death_count": len(death_times),
-        "deaths_before_10": sum(1 for t in death_times if t <= 10 * 60 * 1000),
-        "deaths_before_15": sum(1 for t in death_times if t <= 15 * 60 * 1000),
-        "death_buckets": death_buckets,
+        "death_count": len(death_times) + unknown_deaths,
+        "unknown_death_times": unknown_deaths,
+        "deaths_before_10": None if unknown_deaths else sum(t <= 600000 for t in death_times),
+        "deaths_before_15": None if unknown_deaths else sum(t <= 900000 for t in death_times),
+        "death_buckets": {} if unknown_deaths else death_buckets,
 
         "item_purchases": item_purchases,
         "first_item_purchase": item_purchases[0] if item_purchases else None,
@@ -264,8 +271,10 @@ def aggregate_recent_matches(match_rows: list[dict]) -> dict:
     role_counter = Counter(row.get("role") or "UNKNOWN" for row in match_rows)
     champion_counter = Counter(row["champion_name"] for row in match_rows)
 
-    def avg(rows: list[dict], key: str) -> float:
+    def avg(rows: list[dict], key: str) -> float | None:
         values = [row[key] for row in rows if row.get(key) is not None]
+        if key in ("deaths_before_10", "deaths_before_15") and not values:
+            return None
         return round(mean(values), 2) if values else 0.0
 
     def avg_percent(rows: list[dict], key: str) -> float:

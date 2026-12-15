@@ -4956,3 +4956,7 @@
   proof，外部调用 `0`。底图清晰、无全屏纱罩，亮部层可独立检查。
 - 人工结论为 `foundation-pass-with-visual-boundary`：运动仍偏弱且缺少真实 occlusion/backplate，不进入 runtime。
   证据 JSON 已落盘，下一检查点为 `material-plate-generation-gate`，先补独立材质 plate 再回到合成。
+
+2026-12-15 用户纠偏：主线为全位置赛后复盘。ADC 仅是专项样例。按 docs/general-review-direction.md 验收；本次仅更新范围，不推进阶段或宣称上线。
+
+2026-12-15 8E 工作台追问增量。近十局 15–25 分钟死亡核对、分路继承与公开观察只读见 docs/inquiry-check.md。个人训练回访仍需真实本人授权样本验证，下一步验证不同周期样本。保持原阶段、学习、来源审计与发布状态。

@@ -3,6 +3,29 @@ import { expect, test, type Page } from "@playwright/test"
 import { randomUUID } from "node:crypto"
 
 const SELF = "95000000-0000-4000-8000-000000000001"
+
+test("submits one general review then reads progress without another task", async ({ page }) => {
+  await useScenario(page, "degraded", uniqueTestId("general"))
+  const conversation = "11111111-1111-4111-8111-111111111111"
+  const requests: string[] = []
+  await page.route("**/api/conversations**", async route => {
+    const request = route.request()
+    requests.push(new URL(request.url()).pathname)
+    if (requests.length === 1) expect(request.postDataJSON()).toEqual({player_profile_id: SELF})
+    if (requests.length === 2) expect(request.postDataJSON().content).toBe("请分析最近七局的视野表现")
+    if (requests.length === 3) expect(request.postDataJSON()).toEqual({count:7,queue:420,focus:"vision"})
+    await route.fulfill({json:{conversation_id:conversation,task_id:randomUUID()}})
+  })
+  await page.goto(workbenchUrl())
+  await page.getByLabel("复盘问题").fill("请分析最近七局的视野表现")
+  await page.getByRole("button",{name:"发起复盘"}).click()
+  await expect.poll(() => requests.length).toBe(3)
+  await expect(page.getByText(/Limited brief/).first()).toBeVisible()
+  await page.getByLabel("复盘问题").fill("我最近有进步吗")
+  await page.getByRole("button",{name:"查看训练记录"}).click()
+  await expect(page.getByText(/记录趋势为|缺少可比较的记录/)).toBeVisible()
+  expect(requests).toHaveLength(3)
+})
 const OBSERVED = "95000000-0000-4000-8000-000000000002"
 
 function workbenchUrl(profileId = SELF) {

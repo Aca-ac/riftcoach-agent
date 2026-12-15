@@ -3430,3 +3430,5 @@ foundation implementation，不提前进入 RQ-103 或后续产品模块。
   recovery 下载；12.041667s、1280×720、24fps、H.264/yuv420p、无音轨，唯一生成 POST，恢复阶段 POST 为 0。
 - `VISUAL-REJECTED`：左 Rift 从小旋涡变成硬同心环；道路/裂隙下方流动在前段缺失；中央中段出现过曝白闪与横向穿屏线；右侧非 burst 时近乎静止；near/mid/far 没有稳定的全幕呼吸；末帧与开场相位仍不够接近。该结果只证明这次请求产生了可审查输出，不证明模型或方法已达标。
 - `CURRENT`：下一候选必须先重写 brief：基础运动从首帧持续到末帧，burst 只做中央上下贯穿的低幅、约 2–3s 呼吸式蓄放，左/中/右和环境层在 burst 前后保持同级可感知；禁止跨画面直线联动、HUD 式线条、过曝闪白与 burst-only 右侧。未完成 source/loop/visual contract 前不再付费重抽、不接 runtime。
+
+2026-12-15 用户纠偏：主线为全位置赛后复盘。ADC 仅是专项样例。按 docs/general-review-direction.md 验收；本次仅更新范围，不推进阶段或宣称上线。

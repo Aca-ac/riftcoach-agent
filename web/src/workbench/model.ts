@@ -53,7 +53,7 @@ export interface WorkbenchRecentMetricRow {
   readonly goldPerMinute: number
   readonly damagePerMinute: number
   readonly visionScore: number
-  readonly deathsBefore15: number
+  readonly deathsBefore15: number | null
 }
 
 export interface WorkbenchRecentSummary {
@@ -156,6 +156,7 @@ export interface WorkbenchTaskEvent {
 export type WorkbenchTraining =
   | {
       readonly mode: "personal"
+      readonly planId?: string
       readonly title: string
       readonly objective: string
       readonly metric?: {

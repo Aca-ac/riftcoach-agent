@@ -26,7 +26,6 @@ def main():
 
     parser.add_argument(
         "--input",
-        required=True,
         help="Path to player summary JSON.",
     )
 
@@ -39,7 +38,24 @@ def main():
         default="data/terminology/cn_lol_terms.json",
     )
 
+    parser.add_argument("--question", help="查询昨晚助攻或复盘死亡")
+    parser.add_argument("--riot-id", help="实时查询玩家名#标签")
     args = parser.parse_args()
+    if args.question:
+        from app.lol.match_questions import answer
+
+        if args.input and args.riot_id:
+            parser.error("请只选择本地摘要或 Riot ID 其中一种来源")
+        data = load_summary(Path(args.input)) if args.input else None
+        result = answer(args.question, data, args.riot_id)
+        if args.output:
+            output = Path(args.output)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text(result, encoding="utf-8")
+        print(result)
+        return
+    if not args.input:
+        parser.error("需要 --input 或 --question")
 
     input_path = Path(args.input)
 

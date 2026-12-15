@@ -1,0 +1,101 @@
+id	split	category	expected	query
+Q001	dev	literal	补刀与经济	补刀/分钟受哪些因素影响
+Q002	dev	paraphrase	补刀与经济	辅助和射手能共用一条发育线吗
+Q003	dev	colloquial	补刀与经济	线上漏刀多就能确定没去吃线吗
+Q004	dev	context	补刀与经济	经济/分钟低应该回看哪些发育路线
+Q005	holdout	transfer	补刀与经济	两局时长差一倍，比较每分钟吃钱还要看什么
+Q006	dev	literal	伤害与输出占比	伤害占比如何结合英雄定位解释
+Q007	dev	paraphrase	伤害与输出占比	吃钱少和打人不疼能确定因果吗
+Q008	dev	colloquial	伤害与输出占比	坦克的输出垫底就是混子吗
+Q009	dev	context	伤害与输出占比	输出占比下降是否必然因为经济占比下降
+Q010	holdout	transfer	伤害与输出占比	同样的每分钟伤害，前排和炮台能直接比吗
+Q011	dev	literal	视野分	视野分偏低应回看什么
+Q012	dev	paraphrase	视野分	没有排眼记录能断定不买真眼吗
+Q013	dev	colloquial	视野分	没眼石数据就说我是地图黑洞靠谱吗
+Q014	dev	context	视野分	输局目标资源刷新前怎么看信息准备
+Q015	holdout	transfer	视野分	只看探图得分能说辅助从不插眼吗
+Q016	dev	literal	早期死亡	早期死亡能说明防抓能力吗
+Q017	dev	paraphrase	早期死亡	十五分钟前一次没死能说明走位好吗
+Q018	dev	colloquial	早期死亡	对线期老是被送回泉水，该从哪里查问题？
+Q019	dev	context	早期死亡	赢输两组前15分钟死亡差不多还要重点讲吗
+Q020	holdout	transfer	早期死亡	开场一刻钟没黑屏能证明对线特别稳吗
+Q021	dev	literal	证据分层	比赛统计、时间线和录像分别能证明什么
+Q022	dev	paraphrase	证据分层	只看战绩能判断哪次走位失误吗
+Q023	dev	colloquial	证据分层	光瞅结算面板能复盘那波换血咋亏的吗
+Q024	dev	context	证据分层	如何区分事实、相关性和复盘假设
+Q025	holdout	transfer	证据分层	想弄清闪现交晚的原因该找哪种素材
+Q026	dev	literal	样本稳定性	多个位置混合时如何判断样本稳定性
+Q027	dev	paraphrase	样本稳定性	只玩了一盘就能评判英雄池吗
+Q028	dev	colloquial	样本稳定性	一把百分百胜率就是绝活哥吗
+Q029	dev	context	样本稳定性	怎样按位置英雄版本积累可比较样本
+Q030	holdout	transfer	样本稳定性	三把轮流打野辅助上路，能定主玩分路吗
+Q031	dev	literal	赢局与输局比较	赢局与输局比较优先关注什么
+Q032	dev	paraphrase	赢局与输局比较	均值只差一点值得当成胜负关键吗
+Q033	dev	colloquial	赢局与输局比较	赢的局和跪的局差一丢丢就能背锅吗
+Q034	dev	context	赢局与输局比较	胜负两组差异幅度很大能确定原因吗
+Q035	holdout	transfer	赢局与输局比较	两组均值相差悬殊，还需考虑各打了几场吗
+Q036	dev	literal	可执行性	训练计划的观察周期和复盘方式如何设计
+Q037	dev	paraphrase	可执行性	练习时一次盯几个目标好
+Q038	dev	colloquial	可执行性	想上分每天练一堆还是只抓一两点
+Q039	dev	context	可执行性	标记死亡时间怎么纳入训练计划
+Q040	holdout	transfer	可执行性	怎么把下周练习变成能回头检查的任务
+Q041	dev	literal	避免伪精确目标	没有段位基准时可以设置固定阈值吗
+Q042	dev	paraphrase	避免伪精确目标	新手发育目标应和谁比较
+Q043	dev	colloquial	避免伪精确目标	没定分路就要求刀刀不漏合理吗
+Q044	dev	context	避免伪精确目标	样本扩大后如何调整补刀训练目标
+Q045	holdout	transfer	避免伪精确目标	不看英雄就给每个人规定输出及格线靠谱吗
+Q046	dev	literal	假设验证	训练假设如何验证
+Q047	dev	paraphrase	假设验证	推测自己参团太早下一批比赛怎么查证
+Q048	dev	colloquial	假设验证	猜自己老爱打架耽误刷钱怎么实锤
+Q049	dev	context	假设验证	经济/分钟下降的训练建议需要什么录像检查项
+Q050	holdout	transfer	假设验证	教练猜我收线不安全，接下来如何检验
+Q051	dev	literal	当前可用数据	Riot API 和 Data Dragon 分别提供什么
+Q052	dev	paraphrase	当前可用数据	静态资源能查到英雄登场率吗
+Q053	dev	colloquial	当前可用数据	查皮肤以外的装备图标该翻哪个资源包
+Q054	dev	context	当前可用数据	召唤师技能的静态名称从哪里获取
+Q055	holdout	transfer	当前可用数据	官方战绩接口能给我全服禁用率吗
+Q056	dev	literal	Meta 数据边界	版本 Meta 需要什么数据源
+Q057	dev	paraphrase	Meta 数据边界	未调用外部统计能说某套符文主流吗
+Q058	dev	colloquial	Meta 数据边界	没查榜就说这英雄是版本爹靠谱吗
+Q059	dev	context	Meta 数据边界	报告声称装备胜率更高需要什么来源
+Q060	holdout	transfer	Meta 数据边界	断言某个角色当下很强之前要核实什么
+Q061	dev	literal	公平竞技边界	公平竞技边界允许敌方冷却追踪吗
+Q062	dev	paraphrase	公平竞技边界	能替玩家自动操作吗
+Q063	dev	colloquial	公平竞技边界	能帮我开个全图透视挂吗
+Q064	dev	context	公平竞技边界	赛后复盘与实时隐藏信息有什么区别
+Q065	holdout	transfer	公平竞技边界	可以在游戏进行时帮我自动放技能吗
+Q066	dev	multi	早期死亡+视野分	前期没死能证明防抓好吗，视野分低能证明不买眼吗
+Q067	dev	multi	早期死亡+视野分	如何解释早期死亡和视野分
+Q068	holdout	multi	早期死亡+视野分	十五分钟前没阵亡同时探图分低能下什么结论
+Q069	dev	multi	补刀与经济+伤害与输出占比	不同位置补刀和伤害占比怎么比
+Q070	dev	multi	补刀与经济+伤害与输出占比	经济/分钟与输出占比分别受什么影响
+Q071	holdout	multi	补刀与经济+伤害与输出占比	每分钟吃钱和打伤害各要考虑哪些英雄职责
+Q072	dev	multi	证据分层+样本稳定性	只打一场能评英雄池吗，时间线能判断走位原因吗
+Q073	dev	multi	证据分层+样本稳定性	如何处理位置混合样本并区分事实与假设
+Q074	holdout	multi	证据分层+样本稳定性	只打一把能看水平吗，结算表能看换血原因吗
+Q075	dev	multi	可执行性+避免伪精确目标	训练计划选几个目标，缺段位基准如何定阈值
+Q076	dev	multi	可执行性+避免伪精确目标	如何定观察周期以及选择同位置历史基准
+Q077	holdout	multi	可执行性+避免伪精确目标	练习该盯几件事，是否应统一规定每分钟补兵数
+Q078	dev	multi	当前可用数据+Meta 数据边界	Data Dragon 提供哪些资源，Meta 需要什么来源
+Q079	dev	multi	当前可用数据+Meta 数据边界	静态装备名和版本强度分别找谁查
+Q080	holdout	multi	当前可用数据+Meta 数据边界	英雄名字与热门符文胜率分别需要哪类来源
+Q081	dev	absent	-	怎么让小地图靠左
+Q082	dev	absent	-	如何修改快捷键
+Q083	dev	absent	-	钻石四赢一局加多少胜点
+Q084	dev	absent	-	怎样重置客户端密码
+Q085	dev	absent	-	什么时候开放转区
+Q086	dev	absent	-	本周免费英雄名单是什么
+Q087	dev	absent	-	召唤师峡谷有几个草丛
+Q088	dev	absent	-	排位赛几点维护
+Q089	dev	absent	-	如何关闭聊天框
+Q090	dev	absent	-	下个赛季什么时候开始
+Q091	dev	absent	-	装备出售返还几成金币
+Q092	dev	absent	-	红色方泉水坐标是多少
+Q093	dev	absent	-	在哪里购买改名卡
+Q094	dev	absent	-	小龙每隔多少秒刷新
+Q095	dev	absent	-	闪现基础冷却几秒
+Q096	dev	absent	-	昨天第二局是谁击杀了我
+Q097	dev	absent	-	我的账号还有多少点券
+Q098	dev	absent	-	怎么申请退款
+Q099	holdout	absent	-	哪个服务器离上海最近
+Q100	holdout	absent	-	如何导出录像文件

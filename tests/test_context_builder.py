@@ -614,7 +614,7 @@ def test_budget_cannot_exceed_manifest_and_required_overflow_fails_closed():
     builder = ContextBuilderV1(sizer=SectionCostSizer())
 
     clamped = builder.build(execution, max_context_tokens=999_999)
-    assert clamped.max_context_tokens == 16_000
+    assert clamped.max_context_tokens == 32_768
 
     with pytest.raises(ContextBudgetError, match="required initial context"):
         builder.build(execution, max_context_tokens=69)

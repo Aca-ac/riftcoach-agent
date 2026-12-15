@@ -12,12 +12,12 @@
     {
       "component_id": "skill_manifest",
       "source": "skills/recent-form-review/manifest",
-      "sha256": "14269a8b4a90dd0af6f4f3606f11a817342e75486ed675dddbd4cfac784807e1"
+      "sha256": "b5d5ac32a7aa851dea527c41f7ae332153602ab5ff8adab33266d825e50e03fb"
     },
     {
       "component_id": "skill_instructions",
       "source": "skills/recent-form-review/SKILL.md",
-      "sha256": "f3207adead537a2999749fd0f882e744ebf10cb93c878924cab7b763cb080c23"
+      "sha256": "29d305d414fa6cd1d19e8547453e50047c8e93020985e4a94193262b542b0c8f"
     },
     {
       "component_id": "context_contract",
@@ -65,5 +65,5 @@
       "sha256": "bc5ee0689d2a8ca36bc242c41cf224d0e540b64c820d1cd52ab7a4b6b7dc2703"
     }
   ],
-  "program_sha256": "4112aba444811be62a062d6eb446bfd919e9f944b276ae857c99adf830cac43c"
+  "program_sha256": "773e754b6e2a4c05e2aecbfefe875e83700d8e348f99f0f093e83b822944f65c"
 }

@@ -44,6 +44,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://riftcoach:${POSTGRES_PASSWORD:-riftcoach-local}@postgres:5432/riftcoach
       RIFTCOACH_API_PROFILE: ${RIFTCOACH_API_PROFILE:-local}
+      RIFTCOACH_LOCAL_BROWSER: "1"
       RIFTCOACH_LOCAL_OWNER_ID: ${RIFTCOACH_LOCAL_OWNER_ID:-local-demo-owner}
       RIFTCOACH_RUNS_ROOT: /var/lib/riftcoach/runs
       RIFTCOACH_CORS_ORIGINS: ${RIFTCOACH_CORS_ORIGINS:-}
@@ -67,7 +68,7 @@ services:
       timeout: 3s
       retries: 20
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - riftcoach-runs:/var/lib/riftcoach/runs
 
@@ -90,6 +91,7 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4/}
       LLM_MODEL: ${LLM_MODEL:-glm-5.3-flash}
+      RIFTCOACH_FLASH_REVIEW_BUDGET: "1"
       LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
       RIFTCOACH_RUNS_ROOT: /var/lib/riftcoach/runs
       RIFTCOACH_KNOWLEDGE_ROOT: /opt/riftcoach/data/rag_docs

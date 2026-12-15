@@ -419,3 +419,5 @@ Riot League Displays 官方地区动态壁纸作为 Portal 候选，并用静态
 RQ-146 已激活该回退：Wan 停止在 HTTP 404/no-task 诊断，Demacia WebM 进入研究审计；随后 Bandle City WebM 也以
 research-candidate 登记。下一实现切片继续是 region wallpaper catalog 与 no-I/O local preview，不改变现有
 Portal→Account→Workbench 业务控制流；两份候选均须通过来源/许可、格式、loop、浏览器与 reduced-motion 门后才可采用。
+
+2026-12-15 用户纠偏：主线为全位置赛后复盘。ADC 仅是专项样例。按 docs/general-review-direction.md 验收；本次仅更新范围，不推进阶段或宣称上线。

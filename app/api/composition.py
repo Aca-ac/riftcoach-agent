@@ -787,6 +787,17 @@ def create_composed_app(
     # Configuration parsing has no network/database side effects and is needed
     # to install the static CORS policy before the app can serve a request.
     api_settings = load_api_composition_settings(source)
+    if (source.get("RIFTCOACH_LOCAL_BROWSER") == "1" and api_settings.profile == "local"
+            and actor_provider is None and auth_session_service is None):
+        from app.auth.session import AuthSessionBoundary, InMemoryAuthSessionStore
+
+        owner = api_settings.local_owner_id
+        if not owner:
+            raise ValueError("Local browser requires a local owner")
+        auth_session_service = AuthSessionBoundary(
+            store=InMemoryAuthSessionStore(), owner_provider=lambda: owner,
+        )
+        auth_cookie_policy = auth_cookie_policy or CookiePolicy(secure=False, same_site="strict")
     task_proxy = _TaskServiceProxy()
     evidence_product_proxy = _EvidenceProductServiceProxy()
     latest_profile_review_proxy = _LatestProfileReviewServiceProxy()

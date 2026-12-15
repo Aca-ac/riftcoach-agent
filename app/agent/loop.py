@@ -228,12 +228,15 @@ class AgentLoop:
                     iterations=iteration - 1,
                 )
 
+            available_tools = (
+                tool_specs if len(tool_executions) < request.max_tool_calls else ()
+            )
             chat_request = ChatRequest(
                 messages=tuple(messages),
-                tools=tool_specs,
+                tools=available_tools,
                 tool_choice=(
                     ToolChoiceMode.AUTO
-                    if tool_specs
+                    if available_tools
                     else ToolChoiceMode.NONE
                 ),
                 temperature=request.temperature,
@@ -490,6 +493,10 @@ def _tool_result_content(result: ToolResult) -> str:
         "tool_version": result.tool_version,
         "data": result.data,
     }
+    if result.success and result.tool_name == "knowledge.search" and result.data:
+        payload["data"] = {
+            key: value for key, value in result.data.items() if key != "diagnostics"
+        }
     if result.error is not None:
         payload["error"] = {
             "code": result.error.code,

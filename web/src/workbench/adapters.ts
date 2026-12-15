@@ -236,6 +236,7 @@ export function adaptTraining(
     : progress?.trends.find((item) => item.metric_key === specification.metric_key)
   return {
     mode: "personal",
+    planId: plan.plan_id,
     title: plan.payload.title,
     objective: plan.payload.objective,
     ...(specification === undefined ? {} : {

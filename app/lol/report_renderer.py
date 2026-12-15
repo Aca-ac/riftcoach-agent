@@ -29,6 +29,8 @@ def build_findings(recent_summary: dict) -> list[str]:
     losses = comparison.get("losses", {})
 
     role_summary = recent_summary.get("role_summary", [])
+    if not games:
+        return ["没有符合条件的有效比赛，无法判断胜负趋势，请核对队列、短局和缺失记录。"]
     champion_summary = recent_summary.get("champion_summary", [])
 
     def diff(key: str):
@@ -39,7 +41,7 @@ def build_findings(recent_summary: dict) -> list[str]:
         return round(loss_value - win_value, 2)
 
     def has_both_win_loss_sample():
-        return wins_count >= 2 and losses_count >= 2
+        return len(role_summary) <= 1 and wins_count >= 2 and losses_count >= 2
 
     if games < 10:
         findings.append(
@@ -180,6 +182,11 @@ def render_deterministic_report(data: dict) -> str:
     lines.append(f"| 输出占比 | {percent(averages.get('damage_share_percent'))} |")
     lines.append(f"| 经济占比 | {percent(averages.get('gold_share_percent'))} |")
     lines.append(f"| 15分钟前死亡 | {fmt(averages.get('deaths_before_15'))} |")
+    included = [row for row in matches if row.get("included_in_aggregate", True)]
+    known = sum(row.get("deaths_before_15") is not None for row in included)
+    if known < len(included):
+        lines.append("")
+        lines.append(f"前15分钟死亡仅有 {known}/{len(included)} 局可核实。缺失局不计入均值，请核对原时间线。")
     lines.append("")
 
     lines.append("## 3. 赢局 / 输局对比")
@@ -220,6 +227,23 @@ def render_deterministic_report(data: dict) -> str:
         )
     lines.append("")
 
+    for group in role_summary:
+        role = group["role"]
+        sample = [row for row in included if (row.get("role") or "UNKNOWN") == role]
+        if not sample:
+            continue
+        label = {"TOP": "上路", "MIDDLE": "中路", "JUNGLE": "打野",
+                 "BOTTOM": "下路", "UTILITY": "辅助"}.get(role, "未知位置")
+        verified = [row for row in sample if row.get("deaths_before_15") is not None]
+        caution = "仅一局，不能评价该位置水平。" if len(sample) == 1 else ""
+        lines.append(f"- {label} {len(sample)} 局，前15分钟死亡可核实 {len(verified)}/{len(sample)} 局。{caution}")
+        if verified:
+            focus = max(verified, key=lambda row: row["deaths_before_15"])
+            amount = focus["deaths_before_15"]
+            lines.append(f"  - 核对样本 {focus['match_id']}，前15分钟死亡 {amount} 次。")
+            if amount:
+                lines.append("  - 建议回看第一次死亡前的视野、位置与队友距离，确认原因。")
+    lines.append("")
     lines.append("## 6. 初步问题判断")
     lines.append("")
     for item in findings:
@@ -238,6 +262,12 @@ def render_deterministic_report(data: dict) -> str:
         result = "胜" if row["win"] else "负"
         kda_text = f"{row['kills']}/{row['deaths']}/{row['assists']}"
         death_times = ", ".join(row.get("death_times", [])) or "-"
+        if row.get("unknown_death_times"):
+            death_times += f"（另有 {row['unknown_death_times']} 次时间未知）"
+        if row.get("death_count_mismatch"):
+            death_times += "（死亡总数与时间线不符）"
+        if row.get("timeline_available") is False:
+            death_times = "时间线缺失"
         item_names = "、".join(row.get("item_names", [])) or "-"
         spell_names = "、".join(row.get("summoner_spell_names", [])) or "-"
         lines.append(

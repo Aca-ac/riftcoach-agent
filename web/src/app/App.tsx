@@ -26,6 +26,7 @@ import { RecentFormPanel } from "../components/RecentFormPanel"
 import { TimelinePanel } from "../components/TimelinePanel"
 import { RiftAtmosphere } from "../components/RiftAtmosphere"
 import { TrainingPanel } from "../components/TrainingPanel"
+import { GeneralReview } from "../components/GeneralReview"
 import { Glyph } from "../components/VisualGlyphs"
 import { resolveWorkbenchScenario } from "../fixtures/workbenchFixtures"
 import { adaptFixtureWorkbench } from "../workbench/adapters"
@@ -317,6 +318,8 @@ function EmptyProfileView({
 }
 
 function ReadyWorkbench({
+  reviewToken,
+  reloadReview,
   view,
   mode,
   liveUpdates,
@@ -324,6 +327,8 @@ function ReadyWorkbench({
 }: {
   readonly view: LiveWorkbenchView
   readonly mode: "fixture" | "live"
+  readonly reviewToken?: string
+  readonly reloadReview?: () => void
   readonly liveUpdates: LiveWorkbenchSnapshot["liveUpdates"]
   readonly onSelect: (profileId: string) => void
 }) {
@@ -344,6 +349,11 @@ function ReadyWorkbench({
         onSelect={onSelect}
       />
       <h2 className="profile-name-heading" translate="no">{selectedProfile.riotId}</h2>
+      {mode === "live" && reviewToken && reloadReview ? <GeneralReview key={selectedProfile.playerProfileId}
+        profile={selectedProfile.playerProfileId} token={reviewToken} refresh={reloadReview}
+        timeline={view.timeline} summary={view.summary}
+        training={selectedProfile.relationshipRole === "self" ? view.training :
+          {mode:"learning_observation",readOnly:true,noteCode:"public_observed_read_only"}} /> : null}
       {view.productState === undefined ? (
         <EmptyProfileView profile={selectedProfile} view={view} fixtureMode={mode === "fixture"} />
       ) : (
@@ -408,11 +418,13 @@ function FixtureWorkbench({ state }: { readonly state: WorkbenchScreenState }) {
 }
 
 function LiveWorkbench({
+  reviewToken,
   createController,
   initialProfileId,
   onAuthFailure,
   onSelectProfile,
 }: {
+  readonly reviewToken: string
   readonly createController: (initialProfileId: string) => LiveWorkbenchControllerLike
   readonly initialProfileId: string
   readonly onAuthFailure: (code: string) => void
@@ -451,6 +463,8 @@ function LiveWorkbench({
   return (
     <ReadyWorkbench
       view={snapshot.state.data}
+      reviewToken={reviewToken}
+      reloadReview={() => void controller.selectProfile(initialProfileId)}
       mode="live"
       liveUpdates={snapshot.liveUpdates}
       onSelect={onSelectProfile}
@@ -530,6 +544,7 @@ function AuthenticatedProduct({
       ) : (
         <AppFrame mode="live">
           <LiveWorkbench
+            reviewToken={session.csrf_token}
             key={journey.profileId}
             createController={createController}
             initialProfileId={journey.profileId}
